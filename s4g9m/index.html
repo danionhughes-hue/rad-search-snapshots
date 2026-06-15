@@ -540,6 +540,25 @@
     color: var(--ink);
   }
 
+  /* ============ PERFORMANCE ============ */
+  #performance { background: var(--stripe); }
+  .perf-row { display: grid; grid-template-columns: 230px 1fr; gap: 32px; margin-top: 36px; align-items: start; }
+  .perf-chip { background: var(--ink); color: var(--paper); padding: 30px 24px; text-align: center; }
+  .perf-chip .perf-score { font-size: 62px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums; }
+  .perf-chip .perf-cap { font-size: 10.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #cfc9bd; margin-top: 12px; line-height: 1.4; }
+  .perf-chip .perf-sub { font-size: 13px; color: #cfc9bd; margin-top: 16px; padding-top: 16px; border-top: 1px solid #3a362f; }
+  .perf-chip .perf-sub b { color: var(--paper); font-weight: 700; }
+  .perf-detail ul { list-style: none; }
+  .perf-detail li { font-size: 14px; color: var(--body); padding: 12px 0 12px 22px; border-bottom: 1px solid var(--rule); position: relative; line-height: 1.5; }
+  .perf-detail li:last-child { border-bottom: none; }
+  .perf-detail li::before { content: ""; position: absolute; left: 0; top: 19px; width: 8px; height: 8px; background: var(--gold); }
+  .perf-note { margin-top: 18px; font-size: 13px; color: var(--muted); line-height: 1.55; max-width: 72ch; }
+  .perf-note b { color: var(--body); font-weight: 700; }
+  @media (max-width: 860px) { .perf-row { grid-template-columns: 1fr; } }
+
+  /* ===== outside-in promise strip ===== */
+  .band-line.promise { margin-top: 16px; padding: 14px 18px; background: var(--panel); border: 1px solid var(--rule); border-left: 3px solid var(--gold); font-size: 14px; color: var(--ink); max-width: 72ch; }
+
   /* ============ FOOTER ============ */
   footer.band-foot {
     background: var(--ink);
@@ -618,6 +637,7 @@
       </div>
       <div class="band-text">
         <p class="band-line">Based on the 9 checks that ran on the live store, logged out. This is observed friction, not a revenue figure. A Low band is the earned result here: intent landed and ranking looked controlled on all nine scripted checks. What remains is the measurement question, the one part a public browse cannot see.</p>
+        <p class="band-line promise">One promise before the detail: every number here is either something you can re-run yourself (the Lighthouse score, verifiable at pagespeed.web.dev), a count the live site returned, a labelled public estimate, or an assumption you can change. None of it is your internal analytics. Where our outside read and your own data disagree, your data wins.</p>
       </div>
     </div>
   </div>
@@ -667,7 +687,7 @@
             <dt>What came back</dt>
             <dd>351 products, the same current-season road bikes as the correct spelling. No dead end, no detour.</dd>
             <dt class="risk-dt">Commercial risk</dt>
-            <dd class="risk">Elsewhere this is the moment that quietly kills baskets. Here it is handled, so nobody sees what that recovery saves.</dd>
+            <dd class="risk">Elsewhere this is the moment that quietly kills baskets. Here it is handled. From a public browse we cannot see whether that recovery is being counted anywhere.</dd>
             <dt>Worth a look before any talk of replatforming</dt>
             <dd class="fix">A did-you-mean affordance would let recovered results explain themselves, and log what the engine corrected.</dd>
           </dl>
@@ -688,7 +708,7 @@
             <dt>What came back</dt>
             <dd>361 relevant products, current-season bikes leading, a full filter rail above the fold, and a curated Bestseller sort.</dd>
             <dt class="risk-dt">Commercial risk</dt>
-            <dd class="risk">From outside, the ranking looks deliberately merchandised. The next redesign or budget trim could degrade it before anyone has priced what it earns.</dd>
+            <dd class="risk">From outside, the ranking looks deliberately merchandised. The next redesign or budget trim could degrade it, and from outside we cannot see whether what it earns has been priced. If it has, that is the line worth defending.</dd>
             <dt>Worth a look before any talk of replatforming</dt>
             <dd class="fix">Recommendations on the results page itself would compound a page that already turns intent into choice.</dd>
           </dl>
@@ -827,7 +847,7 @@
     <div class="callout">
       <div class="ns-kicker">A working session, time only</div>
       <h2>Sanity-check this read against your own search data</h2>
-      <p>A short working session with your ecommerce, trading and product leads: we sanity-check these findings against your own search data and draft a one-page "search in the numbers" view you can drop into your next trading pack. Time only, no analytics access, no exports. If the findings do not hold up, we will say so.</p>
+      <p>A short working session with your ecommerce, trading and product leads: we sanity-check these findings, including the mobile performance we measured, against your own data and draft a one-page "search in the numbers" view you can drop into your next trading pack. Time only, no analytics access, no exports. If the findings do not hold up, we will say so.</p>
       <p class="then">Only if the session shows relevance is worth a proper look, the stage after is a Search Value Assessment that quantifies where relevance breaks down and what it costs, run on your own search data rather than what a public browse can see.</p>
       <p class="exit">If this is not a priority right now, just say so and I will leave it there.</p>
       <div class="cta-row">
@@ -837,7 +857,31 @@
   </div>
 </section>
 
-<!-- ============ 8. METHOD ============ -->
+<!-- ============ 8. PERFORMANCE ============ -->
+<section id="performance" class="pad">
+  <div class="wrap">
+    <div class="kicker line">The number you can check yourself</div>
+    <h2 class="sec-title">Search is strong; the page it loads on is heavy on mobile</h2>
+    <p class="sec-intro">Search relevance read from the street is an approximation. Page performance is not: it is auditable from outside, and you can rerun it yourself. Search here passed every check; this is the one place the homepage leaves money on the table, and it is measurable.</p>
+    <div class="perf-row">
+      <div class="perf-chip">
+        <div class="perf-score">40</div>
+        <div class="perf-cap">Lighthouse mobile out of 100</div>
+        <div class="perf-sub">Desktop scores <b>73</b></div>
+      </div>
+      <div class="perf-detail">
+        <ul>
+          <li>Largest contentful paint is 14.2 s on mobile: a rider on a phone waits that long for the main content to settle.</li>
+          <li>First contentful paint 7.5 s, total blocking time 725 ms, layout shift 0.00. Stable once it arrives, but slow to arrive.</li>
+          <li>Time to first byte is 69 ms, so the server answers fast. The wait is in everything that loads after, which is the part a build can change.</li>
+        </ul>
+        <p class="perf-note">A Lighthouse mobile run we made on your live page, 15 June 2026; two runs returned 40 then 43. Google's own pagespeed.web.dev runs the same audit, so you can verify it independently. Desktop scores 73 on the same run, though its layout shift (0.39) is the one desktop weakness, so the mobile gap is the headline. Our own real-Chrome load read recorded 69 ms to first byte and under a second to ready markup.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. METHOD ============ -->
 <section id="method">
   <div class="wrap">
     <div class="kicker line">Method and limits</div>

@@ -540,6 +540,25 @@
     color: var(--ink);
   }
 
+  /* ============ PERFORMANCE ============ */
+  #performance { background: var(--stripe); }
+  .perf-row { display: grid; grid-template-columns: 230px 1fr; gap: 32px; margin-top: 36px; align-items: start; }
+  .perf-chip { background: var(--ink); color: var(--paper); padding: 30px 24px; text-align: center; }
+  .perf-chip .perf-score { font-size: 62px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums; }
+  .perf-chip .perf-cap { font-size: 10.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #cfc9bd; margin-top: 12px; line-height: 1.4; }
+  .perf-chip .perf-sub { font-size: 13px; color: #cfc9bd; margin-top: 16px; padding-top: 16px; border-top: 1px solid #3a362f; }
+  .perf-chip .perf-sub b { color: var(--paper); font-weight: 700; }
+  .perf-detail ul { list-style: none; }
+  .perf-detail li { font-size: 14px; color: var(--body); padding: 12px 0 12px 22px; border-bottom: 1px solid var(--rule); position: relative; line-height: 1.5; }
+  .perf-detail li:last-child { border-bottom: none; }
+  .perf-detail li::before { content: ""; position: absolute; left: 0; top: 19px; width: 8px; height: 8px; background: var(--gold); }
+  .perf-note { margin-top: 18px; font-size: 13px; color: var(--muted); line-height: 1.55; max-width: 72ch; }
+  .perf-note b { color: var(--body); font-weight: 700; }
+  @media (max-width: 860px) { .perf-row { grid-template-columns: 1fr; } }
+
+  /* ===== outside-in promise strip ===== */
+  .band-line.promise { margin-top: 16px; padding: 14px 18px; background: var(--panel); border: 1px solid var(--rule); border-left: 3px solid var(--gold); font-size: 14px; color: var(--ink); max-width: 72ch; }
+
   /* ============ FOOTER ============ */
   footer.band-foot {
     background: var(--ink);
@@ -601,7 +620,7 @@
     <div class="doc-kicker">Search Opportunity Snapshot</div>
     <p class="retailer">Prepared for <strong>Notonthehighstreet</strong> &nbsp;·&nbsp; On-site search &amp; discovery</p>
     <h1>Your search is well built. One edge of it is <span class="hl">unguarded.</span></h1>
-    <p class="verdict-sub">On almost every check we could run, search on the live marketplace is genuinely strong. Head terms land on deep, relevant pages, narrowed queries hit precisely, and mobile matches desktop. Then one check broke, and it is the one that matters most on a marketplace. We typed "lapm" instead of "lamp" and the engine did not recover. It confidently returned 404 unrelated products, page holders and book-page prints, with no "did you mean" and no route back. A shopper who makes that slip does not see an error. They see a marketplace that appears not to sell lamps, and the partner products they wanted are never shown.</p>
+    <p class="verdict-sub">On almost every check we could run, search on the live marketplace is genuinely strong. Head terms land on deep, relevant pages, narrowed queries hit precisely, and mobile matches desktop. Then one check broke, and it is the one that matters most on a marketplace. We typed "lapm" instead of "lamp" and the engine did not recover. It confidently returned a full grid of 404 unrelated products, page holders and book-page prints, with no "did you mean" and no route back. A shopper who makes that slip does not see an error. On the slip we tried, the lamp products that shopper wanted were not on the page they landed on.</p>
     <p class="verdict-sub">Our read: the relevance is well built, but its recovery edge is unguarded, and that edge is where intent quietly leaks. This could be wrong. If your own data shows misspelled queries are a rounding error, or typo recovery already has an owner and a roadmap, the read fails, and we would rather hear that than guess.</p>
   </div>
 </section>
@@ -619,7 +638,8 @@
       </div>
       <div class="band-text">
         <p class="band-line">Based on the 9 checks that ran on the live store, logged out. This is observed friction, not a revenue figure. A Moderate band here means search mostly works: eight checks came back healthy, and the one miss loses intent in a place a shopper feels and a tidy fix would likely recover.</p>
-        <p class="band-line">One labelled public signal raises the stakes. A SimilarWeb-style estimate (May 2026, recorded with this run) puts traffic down about a fifth year on year, with 83 per cent of visits on mobile, where one-shot typed queries concentrate. If that estimate is wrong, your analytics win. Each recovered search likely matters more, not less.</p>
+        <p class="band-line">One labelled public signal raises the stakes. A SimilarWeb-style estimate (May 2026, recorded with this run) puts traffic down about a fifth year on year, with 83 per cent of visits on mobile, where typed queries are typically hardest to recover. If that estimate is wrong, your analytics win. Each recovered search likely matters more, not less.</p>
+        <p class="band-line promise">One promise before the detail: every number here is either something you can re-run yourself (the Lighthouse score, verifiable at pagespeed.web.dev), a count the live site returned, a labelled public estimate, or an assumption you can change. None of it is your internal analytics. Where our outside read and your own data disagree, your data wins.</p>
       </div>
     </div>
   </div>
@@ -646,10 +666,10 @@
             <dt>What the shopper wanted</dt>
             <dd>The lamp range, despite a one-letter slip. The kind of typo a thumb makes on a phone.</dd>
             <dt>What came back</dt>
-            <dd>404 confident but unrelated products: page holders, book-page prints, page openers. No "did you mean", and no route back to lamps.</dd>
+            <dd>A full grid of 404 confident but unrelated products: page holders, book-page prints, page openers. No "did you mean", and no route back to lamps.</dd>
             <dt class="risk-dt">Commercial risk</dt>
-            <dd class="risk">The miss is silent. The shopper sees a full page that reads as "they don't sell it", and your lamp sellers are never shown.</dd>
-            <dt>May be fixable without a replatform</dt>
+            <dd class="risk">The miss is silent. The shopper sees a full page that reads as "they don't sell it", and the lamp sellers they wanted were not on it.</dd>
+            <dt>Worth a look before any talk of replatforming</dt>
             <dd class="fix">Likely yes. Typo rules and zero-results recovery are configuration surfaces on most search engines, not platform work.</dd>
           </dl>
         </div>
@@ -692,7 +712,7 @@
             <dt class="risk-dt">Commercial read</dt>
             <dd class="risk">Healthy. The engine reads narrowed intent well, so the foundations for recovery work are already in place.</dd>
             <dt>Worth a look before any talk of replatforming</dt>
-            <dd class="fix">Nothing to fix here either. It is evidence the gap is tuning and guardrails, not a rebuild.</dd>
+            <dd class="fix">Nothing to fix here either. It is evidence the gap is tuning and guardrails, the kind of work that sits in configuration.</dd>
           </dl>
         </div>
       </div>
@@ -753,7 +773,7 @@
           <span id="rangeLow">£85,050</span><span class="to">to</span><span id="rangeHigh">£141,750</span>
         </div>
         <div class="range-bar"><div class="fill"></div><div class="mid"></div></div>
-        <p class="range-meta">Midpoint near <b id="rangeMid">£113,400</b> per month, shown as a range of plus or minus 25 per cent. That is roughly <b id="ordersDelta">2,520</b> additional orders a month from searching shoppers.</p>
+        <p class="range-meta">Midpoint near <b id="rangeMid">£113,400</b> per month, shown as a range of plus or minus 25 per cent. At the assumptions above, that is roughly <b id="ordersDelta">2,520</b> additional orders a month from searching shoppers.</p>
         <p class="assume"><b>The visits default is a public SimilarWeb-style estimate; the other defaults are plain adjustable assumptions. None of this is your analytics.</b> The visits figure is an outside estimate for May 2026. The rest are adjustable assumptions, not your numbers. Adjust everything. A wide range is honest. A single figure from the outside would not be.</p>
       </div>
     </div>
@@ -765,26 +785,26 @@
   <div class="wrap">
     <div class="kicker line">Where the recoverable value sits</div>
     <h2 class="sec-title">Three levers, each framed honestly</h2>
-    <p class="sec-intro">None of these assume a new platform. They assume the recovery edge gets the same care the rest of your search already shows.</p>
+    <p class="sec-intro">None of these need new software. They give the recovery edge the same care the rest of your search already shows.</p>
 
     <div class="levers-grid">
       <div class="lever">
         <div class="num">Lever 01</div>
         <h3>Typo and synonym rules</h3>
         <p>The slip we tried, "lapm" for "lamp", is a solved problem on most engines. A typo rule catches the transposition before the shopper sees the wrong page. Your singular and plural handling already behaves consistently, so the word-form groundwork is in place.</p>
-        <span class="tag">May be fixable without a replatform</span>
+        <span class="tag">Worth a look before any talk of replatforming</span>
       </div>
       <div class="lever">
         <div class="num">Lever 02</div>
         <h3>Zero-results recovery</h3>
         <p>A missed query should offer "did you mean lamp" and a route to the intended range. Today the miss is silent: a confident page of the wrong products, with no way back. Recovery affordances are configuration surfaces on most engines, not platform work.</p>
-        <span class="tag">May be fixable without a replatform</span>
+        <span class="tag">Worth a look before any talk of replatforming</span>
       </div>
       <div class="lever">
         <div class="num">Lever 03</div>
         <h3>Merchandising boosts on recovered queries</h3>
         <p>Your default ranking looks deliberately curated from outside: the first rows mix relevant partner products, not alphabetical or SKU order. If you have a merchandising control, pointing it at recovered queries puts your best partner products on the page a slip lands on.</p>
-        <span class="tag">May be fixable without a replatform</span>
+        <span class="tag">Worth a look before any talk of replatforming</span>
       </div>
     </div>
   </div>
@@ -830,7 +850,7 @@
     <div class="callout">
       <div class="ns-kicker">A working session, time only</div>
       <h2>Pressure-test this read with the people who own search</h2>
-      <p>A short working session with your ecommerce, trading and product leads: we replay the "lapm" path live, check your own search data for how often patterns like it occur, and map the three fastest fixes on your current platform. Time only, no analytics access, no exports. If the findings do not hold up, we will say so.</p>
+      <p>A short working session with your ecommerce, trading and product leads: we replay the "lapm" path live, check your own search data for how often patterns like it occur, map the three fastest fixes on your current platform, and look at where the mobile page speed we measured is costing you. Time only, no analytics access, no exports. If the findings do not hold up, we will say so.</p>
       <p class="then">Only if the session shows relevance is worth a proper look, the stage after is a Search Value Assessment that quantifies where relevance breaks down and what it costs, run on your own search data rather than what a public browse can see.</p>
       <p class="exit">If this is not a priority right now, just say so and I will leave it there.</p>
       <div class="cta-row">
@@ -840,7 +860,31 @@
   </div>
 </section>
 
-<!-- ============ 8. METHOD ============ -->
+<!-- ============ 8. PERFORMANCE ============ -->
+<section id="performance" class="pad">
+  <div class="wrap">
+    <div class="kicker line">The number you can check yourself</div>
+    <h2 class="sec-title">The search miss aside, the page is slow to paint on mobile</h2>
+    <p class="sec-intro">Search relevance read from the street is an approximation. Page performance is not: it is auditable from outside, and you can rerun it yourself. Here is what Google's own audit returns for the homepage.</p>
+    <div class="perf-row">
+      <div class="perf-chip">
+        <div class="perf-score">32</div>
+        <div class="perf-cap">Lighthouse mobile out of 100</div>
+        <div class="perf-sub">Desktop scores <b>68</b></div>
+      </div>
+      <div class="perf-detail">
+        <ul>
+          <li>Largest contentful paint is 28.1 s on mobile: the main image and copy take that long to settle on a mid-range phone.</li>
+          <li>First contentful paint 9.3 s, total blocking time 921 ms, layout shift 0.09. The page is busy well before it is usable.</li>
+          <li>Time to first byte is 56 ms, so the server answers fast. The wait is in everything that loads after, which is the part a build can change.</li>
+        </ul>
+        <p class="perf-note">A Lighthouse mobile run we made on your live page, 15 June 2026; two runs returned 32 then 33. Google's own pagespeed.web.dev runs the same audit, so you can verify it independently, and with most visits on mobile it is the profile that counts. Our own real-Chrome load read recorded 56 ms to first byte and under a second to ready markup.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. METHOD ============ -->
 <section id="method">
   <div class="wrap">
     <div class="kicker line">Method and limits</div>
